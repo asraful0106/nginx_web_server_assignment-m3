@@ -229,18 +229,18 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 ### Test HTTP → HTTPS Redirect
 
 ```bash
-curl -v http://localhost/
+curl -v http://server-address/
 # Look for: HTTP/1.1 301 Moved Permanently
-# Location: https://localhost/
 ```
 
 ### Test HTTPS Static Site
 
 ```bash
-curl -sk https://localhost/
+curl -sk https://server-address
+#
 # Returns the HTML page content
 
-curl -sk -o /dev/null -w "%{http_code}" https://localhost/
+curl -sk -o /dev/null -w "%{http_code}" https://server-address/
 # Returns: 200
 ```
 
@@ -248,10 +248,10 @@ curl -sk -o /dev/null -w "%{http_code}" https://localhost/
 
 ```bash
 # Health check
-curl -sk https://localhost/api/health | python3 -m json.tool
+curl -sk https://server-address/api/health | python3 -m json.tool
 
 # Info (shows forwarded headers)
-curl -sk https://localhost/api/info | python3 -m json.tool
+curl -sk https://server-address/api/info | python3 -m json.tool
 ```
 
 **Expected `/api/health` response:**
@@ -268,9 +268,9 @@ curl -sk https://localhost/api/info | python3 -m json.tool
 {
   "message": "Backend running on port 3000",
   "proxied_by": "Nginx (reverse proxy)",
-  "host": "localhost",
-  "real_ip": "127.0.0.1",
-  "forwarded": "127.0.0.1"
+  "host": "3.107.51.240",
+  "real_ip": "3.107.51.240",
+  "forwarded": "3.107.51.240"
 }
 ```
 
@@ -302,11 +302,14 @@ Expected output:
 HTTPS site in browser | `screenshots/https-browser.png`
 ![Screenshot](screenshots/https-browser.png)
 
+Self signed SSL (OpenSSL) | `screenshots/self-signed.png`
+![Screenshot](screenshots/self-signed.png)
+
 HTTP → HTTPS redirect (curl) | `screenshots/http-redirect.png`
 ![Screenshot](screenshots/http-redirect.png)
 
 Backend response via proxy | `screenshots/backend-proxy.png`
-![Screenshot](images/screenshots/backend-proxy.png)
+![Screenshot](screenshots/backend-proxy.png)
 
 `nginx -t` output | `screenshots/nginx-t.png`
 ![Screenshot](screenshots/nginx-t.png)
